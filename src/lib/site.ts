@@ -17,8 +17,8 @@ export const siteConfig = {
     whatsappHref: "https://wa.me/33749422352",
     email: "contact@atriasolutionsparis.com",
     emailHref: "mailto:contact@atriasolutionsparis.com",
-    address: "12 Rue de la Paix",
-    postalCode: "75002",
+    // Pas d'adresse postale publique : intervention à domicile uniquement.
+    zone: "Paris et proche couronne",
     city: "Paris",
     country: "France",
     hours: "Lun-Sam, 8h-20h",

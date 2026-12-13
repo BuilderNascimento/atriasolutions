@@ -14,8 +14,8 @@ export function ContactSection() {
     { icon: Mail, label: "E-mail", value: contact.email, href: contact.emailHref },
     {
       icon: MapPin,
-      label: "Adresse",
-      value: `${contact.address}, ${contact.postalCode} ${contact.city}`,
+      label: "Zone d'intervention",
+      value: contact.zone,
     },
     { icon: Clock, label: "Horaires", value: contact.hours },
   ];

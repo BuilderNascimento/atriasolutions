@@ -106,7 +106,7 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-accent-400" strokeWidth={1.75} />
                 <span className="text-secondary/80">
-                  {contact.address}, {contact.postalCode} {contact.city}
+                  {contact.zone}
                 </span>
               </li>
               <li className="flex items-center gap-3">

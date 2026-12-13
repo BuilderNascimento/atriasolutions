@@ -28,8 +28,6 @@ export function OrganizationSchema() {
         priceRange: "€€",
         address: {
           "@type": "PostalAddress",
-          streetAddress: contact.address,
-          postalCode: contact.postalCode,
           addressLocality: contact.city,
           addressCountry: "FR",
         },
@@ -39,11 +37,6 @@ export function OrganizationSchema() {
           { "@type": "AdministrativeArea", name: "Seine-Saint-Denis" },
           { "@type": "AdministrativeArea", name: "Val-de-Marne" },
         ],
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 48.8686,
-          longitude: 2.3312,
-        },
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: [

@@ -45,7 +45,7 @@ export const locations: Location[] = [
     fullName: "Paris 2e arrondissement",
     tagline: "Notre quartier : le Sentier, la Bourse et les passages couverts.",
     intro:
-      "Atria Solutions est installée dans le 2e arrondissement, rue de la Paix. Nous connaissons le quartier du Sentier, de la Bourse et de Bonne-Nouvelle : un secteur dense où cohabitent bureaux de jeunes entreprises, petits appartements et logements loués à des voyageurs.",
+      "Atria Solutions intervient chaque semaine dans le 2e arrondissement. Nous connaissons le quartier du Sentier, de la Bourse et de Bonne-Nouvelle : un secteur dense où cohabitent bureaux de jeunes entreprises, petits appartements et logements loués à des voyageurs.",
     housing:
       "Les surfaces sont souvent compactes et les immeubles anciens. Cela demande un nettoyage précis plutôt qu'un passage rapide : cuisines dégraissées, sanitaires désinfectés, vitres et sols traités avec les bons produits selon les matériaux.",
     highlights: [

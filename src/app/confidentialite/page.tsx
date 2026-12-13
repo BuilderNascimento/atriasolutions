@@ -30,8 +30,7 @@ export default function PrivacyPage() {
 
         <LegalBlock title="1. Responsable du traitement">
           <p>
-            {siteConfig.legalName}, dont le siège est situé {siteConfig.contact.address},{" "}
-            {siteConfig.contact.postalCode} {siteConfig.contact.city}, est responsable du
+            {siteConfig.legalName}, joignable à {siteConfig.contact.email}, est responsable du
             traitement des données personnelles collectées sur ce site.
           </p>
         </LegalBlock>
