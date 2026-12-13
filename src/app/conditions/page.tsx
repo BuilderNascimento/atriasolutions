@@ -31,13 +31,13 @@ export default function TermsPage() {
         <LegalBlock title="1. Objet">
           <p>
             Les présentes conditions générales régissent les prestations de nettoyage
-            proposées par {siteConfig.legalName} ainsi que l'utilisation du présent site.
+            proposées par {siteConfig.legalName} ainsi que l&apos;utilisation du présent site.
           </p>
         </LegalBlock>
 
         <LegalBlock title="2. Devis et commandes">
           <p>
-            Toute prestation fait l'objet d'un devis préalable, gratuit et sans
+            Toute prestation fait l&apos;objet d&apos;un devis préalable, gratuit et sans
             engagement. La prestation est confirmée après acceptation écrite du devis
             par le client.
           </p>
@@ -54,7 +54,7 @@ export default function TermsPage() {
         <LegalBlock title="4. Exécution des prestations">
           <p>
             Nous nous engageons à réaliser les prestations avec professionnalisme, dans
-            le respect des créneaux convenus. Le client s'engage à faciliter l'accès aux
+            le respect des créneaux convenus. Le client s&apos;engage à faciliter l&apos;accès aux
             locaux concernés.
           </p>
         </LegalBlock>
@@ -62,7 +62,7 @@ export default function TermsPage() {
         <LegalBlock title="5. Annulation">
           <p>
             Toute annulation doit être communiquée dans un délai raisonnable. Les
-            conditions d'annulation sont précisées dans le devis accepté.
+            conditions d&apos;annulation sont précisées dans le devis accepté.
           </p>
         </LegalBlock>
 

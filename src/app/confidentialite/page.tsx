@@ -54,7 +54,7 @@ export default function PrivacyPage() {
 
         <LegalBlock title="4. Base légale">
           <p>
-            Le traitement repose sur votre consentement et sur l'exécution de mesures
+            Le traitement repose sur votre consentement et sur l&apos;exécution de mesures
             précontractuelles prises à votre demande (article 6 du RGPD).
           </p>
         </LegalBlock>
@@ -69,8 +69,8 @@ export default function PrivacyPage() {
 
         <LegalBlock title="6. Vos droits">
           <p>
-            Conformément au RGPD, vous disposez d'un droit d'accès, de rectification,
-            d'effacement, de limitation, d'opposition et de portabilité de vos données.
+            Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification,
+            d&apos;effacement, de limitation, d&apos;opposition et de portabilité de vos données.
             Pour exercer ces droits, écrivez-nous à{" "}
             <a href={siteConfig.contact.emailHref} className="text-accent underline underline-offset-2">
               {siteConfig.contact.email}

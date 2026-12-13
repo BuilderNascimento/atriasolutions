@@ -34,11 +34,7 @@ function Counter({ value }: { value: number }) {
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setDisplay(value);
-      return;
-    }
+    if (!inView || reduce) return;
     const controls = animate(0, value, {
       duration: 2.2,
       ease: [0.22, 1, 0.36, 1],
@@ -47,7 +43,9 @@ function Counter({ value }: { value: number }) {
     return () => controls.stop();
   }, [inView, value, reduce]);
 
-  return <span ref={ref}>{formatStat(display)}</span>;
+  const shown = reduce ? (inView ? value : 0) : display;
+
+  return <span ref={ref}>{formatStat(shown)}</span>;
 }
 
 export function Stats() {

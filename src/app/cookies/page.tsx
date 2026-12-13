@@ -31,8 +31,8 @@ export default function CookiesPage() {
         <LegalBlock title="1. Qu'est-ce qu'un cookie ?">
           <p>
             Un cookie est un petit fichier texte déposé sur votre appareil lors de la
-            visite d'un site web. Il permet notamment d'améliorer votre expérience de
-            navigation et de mesurer l'audience du site.
+            visite d&apos;un site web. Il permet notamment d&apos;améliorer votre expérience de
+            navigation et de mesurer l&apos;audience du site.
           </p>
         </LegalBlock>
 
@@ -40,13 +40,13 @@ export default function CookiesPage() {
           <p>
             Nous utilisons des cookies strictement nécessaires au bon fonctionnement du
             site ainsi que, sous réserve de votre consentement, des cookies de mesure
-            d'audience destinés à améliorer nos services.
+            d&apos;audience destinés à améliorer nos services.
           </p>
         </LegalBlock>
 
         <LegalBlock title="3. Gestion de votre consentement">
           <p>
-            Lors de votre première visite, une bannière vous permet d'accepter ou de
+            Lors de votre première visite, une bannière vous permet d&apos;accepter ou de
             refuser le dépôt de cookies non essentiels. Vous pouvez modifier votre choix
             à tout moment en effaçant les cookies de votre navigateur.
           </p>
