@@ -3,6 +3,8 @@ import type { SVGProps } from "react";
 import { MapPin, Mail, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/site";
 import { navItems, services } from "@/lib/content";
+import { arrondissements, communes } from "@/lib/locations";
+import { trust } from "@/lib/trust";
 
 function Linkedin(props: SVGProps<SVGSVGElement>) {
   return (
@@ -124,9 +126,30 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-secondary/60 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 border-t border-white/10 pt-8">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
+            <Link href="/nettoyage" className="hover:text-white">
+              Zones d&apos;intervention
+            </Link>
+          </h3>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {[...arrondissements, ...communes].map((l) => (
+              <li key={l.slug}>
+                <Link
+                  href={`/nettoyage/${l.slug}`}
+                  className="text-secondary/75 transition-colors hover:text-white"
+                >
+                  {l.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-secondary/60 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {siteConfig.legalName}. Tous droits réservés.
+            {trust.siret ? ` · SIRET ${trust.siret}` : ""}
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((l) => (

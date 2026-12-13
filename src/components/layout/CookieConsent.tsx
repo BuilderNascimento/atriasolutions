@@ -5,8 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Cookie } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-
-const STORAGE_KEY = "atria-cookie-consent";
+import { CONSENT_EVENT, CONSENT_KEY as STORAGE_KEY } from "@/lib/analytics";
 
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -21,6 +20,7 @@ export function CookieConsent() {
 
   const decide = (value: "accepted" | "refused") => {
     localStorage.setItem(STORAGE_KEY, value);
+    window.dispatchEvent(new Event(CONSENT_EVENT));
     setVisible(false);
   };
 

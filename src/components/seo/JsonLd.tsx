@@ -110,3 +110,79 @@ export function BreadcrumbSchema({
     />
   );
 }
+
+export function FaqJsonLd({
+  items,
+}: {
+  items: { question: string; answer: string }[];
+}) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: items.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      }}
+    />
+  );
+}
+
+export function ServiceJsonLd({
+  name,
+  description,
+  path,
+  areas,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  areas: string[];
+}) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name,
+        description,
+        url: `${siteConfig.url}${path}`,
+        provider: { "@id": `${siteConfig.url}/#organization` },
+        areaServed: areas.map((a) => ({ "@type": "Place", name: a })),
+      }}
+    />
+  );
+}
+
+export function ArticleJsonLd({
+  title,
+  description,
+  path,
+  date,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  date: string;
+}) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: title,
+        description,
+        datePublished: date,
+        dateModified: date,
+        mainEntityOfPage: `${siteConfig.url}${path}`,
+        author: { "@type": "Organization", name: siteConfig.name },
+        publisher: { "@id": `${siteConfig.url}/#organization` },
+        image: `${siteConfig.url}/opengraph-image`,
+        inLanguage: "fr-FR",
+      }}
+    />
+  );
+}

@@ -103,15 +103,16 @@ export function PartnersTrust() {
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Partenaires
+              Standards et clientèle
             </p>
             <h2 className="mt-3 font-heading text-2xl font-bold text-primary sm:text-3xl">
-              Ils nous font confiance
+              Un ménage pensé pour les standards des plateformes
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-              Plateformes, agences et professionnels de l&apos;immobilier
-              s&apos;appuient sur Atria pour le ménage et la gestion de leurs
-              logements à Paris.
+              Hôtes, agences immobilières, conciergeries et hôtels : nous
+              préparons les logements selon les exigences d&apos;Airbnb, de
+              Booking et d&apos;Abritel. Atria Solutions n&apos;est pas affiliée
+              à ces plateformes.
             </p>
           </div>
         </Reveal>

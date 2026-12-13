@@ -13,6 +13,8 @@ import { ServiceArea } from "@/components/home/ServiceArea";
 import { Faq } from "@/components/home/Faq";
 import { ContactSection } from "@/components/home/ContactSection";
 import { FaqSchema } from "@/components/seo/JsonLd";
+import { PriceTable } from "@/components/ui/PriceTable";
+import { TrustBadges } from "@/components/ui/TrustBadges";
 
 export default function HomePage() {
   return (
@@ -27,8 +29,14 @@ export default function HomePage() {
       <Process />
       <About />
       <Stats />
+      <div className="container-x pb-16">
+        <TrustBadges />
+      </div>
       <Testimonials />
       <Pricing />
+      <PriceTable id="airbnb" />
+      <PriceTable id="menage" />
+      <PriceTable id="bureaux" />
       <ServiceArea />
       <Faq />
       <ContactSection />

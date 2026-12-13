@@ -67,7 +67,7 @@ export function Navbar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors xl:px-4 ${
                     light
                       ? "text-white/85 hover:text-white"
                       : "text-primary/80 hover:text-primary"
@@ -91,7 +91,7 @@ export function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={siteConfig.contact.phoneHref}
-            className={`inline-flex items-center gap-2 text-sm font-medium transition-colors ${
+            className={`hidden items-center gap-2 whitespace-nowrap text-sm font-medium transition-colors xl:inline-flex ${
               light
                 ? "text-white/85 hover:text-white"
                 : "text-primary/80 hover:text-primary"

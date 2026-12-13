@@ -30,6 +30,9 @@ export type NavItem = {
 export const navItems: NavItem[] = [
   { label: "Accueil", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Airbnb", href: "/menage-airbnb-paris" },
+  { label: "Bureaux", href: "/nettoyage-bureaux-paris" },
+  { label: "Blog", href: "/blog" },
   { label: "À propos", href: "/a-propos" },
   { label: "Contact", href: "/contact" },
 ];

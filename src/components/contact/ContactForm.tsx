@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Loader2, Send } from "lucide-react";
 import { services } from "@/lib/content";
+import { track } from "@/lib/analytics";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -21,7 +23,14 @@ function RequiredMark() {
   );
 }
 
-export function ContactForm({ compact = false }: { compact?: boolean }) {
+export function ContactForm({
+  compact = false,
+  defaultService = "",
+}: {
+  compact?: boolean;
+  defaultService?: string;
+}) {
+  const pathname = usePathname();
   const [status, setStatus] = useState<Status>("idle");
   const [touched, setTouched] = useState(false);
   const [errorMessage, setErrorMessage] = useState(
@@ -61,6 +70,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         return;
       }
 
+      track("generate_lead", { page: pathname, service: String(data.service ?? "") });
       setStatus("success");
       form.reset();
       setTouched(false);
@@ -106,6 +116,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       </AnimatePresence>
 
       <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <input type="hidden" name="source" value={pathname} />
         <p className="text-xs text-muted">
           Les champs marqués d&apos;un <span className="text-accent">*</span> sont
           obligatoires pour une réponse rapide.
@@ -186,7 +197,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
               id="service"
               name="service"
               required
-              defaultValue=""
+              defaultValue={defaultService}
               className={inputClass}
               aria-required="true"
             >

@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { CookieConsent } from "@/components/layout/CookieConsent";
+import { Analytics } from "@/components/analytics/Analytics";
 import { OrganizationSchema } from "@/components/seo/JsonLd";
 
 const montserrat = Montserrat({
@@ -68,6 +69,9 @@ export const metadata: Metadata = {
     },
   },
   category: "business",
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
 };
 
 export const viewport: Viewport = {
@@ -94,6 +98,7 @@ export default function RootLayout({
         <Footer />
         <FloatingActions />
         <CookieConsent />
+        <Analytics />
       </body>
     </html>
   );

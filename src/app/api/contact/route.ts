@@ -21,6 +21,7 @@ export async function POST(request: Request) {
     const address = String(body?.address ?? "").trim();
     const service = String(body?.service ?? "").trim();
     const preferredDate = String(body?.preferredDate ?? "").trim();
+    const source = String(body?.source ?? "").trim().slice(0, 200);
 
     if (!name || !email || !phone || !message || !service) {
       return NextResponse.json(
@@ -62,6 +63,7 @@ export async function POST(request: Request) {
       `Adresse : ${address || "-"}`,
       `Service : ${service}`,
       `Date souhaitée : ${preferredDate || "-"}`,
+      `Page d'origine : ${source || "-"}`,
       "",
       "Message :",
       message,
@@ -76,6 +78,7 @@ export async function POST(request: Request) {
         <p style="margin:0 0 8px"><strong>Adresse :</strong> ${escapeHtml(address || "-")}</p>
         <p style="margin:0 0 8px"><strong>Service :</strong> ${escapeHtml(service)}</p>
         <p style="margin:0 0 8px"><strong>Date souhaitée :</strong> ${escapeHtml(preferredDate || "-")}</p>
+        <p style="margin:0 0 8px"><strong>Page d'origine :</strong> ${escapeHtml(source || "-")}</p>
         <p style="margin:16px 0 8px"><strong>Message :</strong></p>
         <p style="white-space:pre-wrap;margin:0">${escapeHtml(message)}</p>
       </div>

@@ -15,6 +15,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Un seul domaine canonique : atriasolutionsparis.com -> www.atriasolutionsparis.com
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "atriasolutionsparis.com" }],
+        destination: "https://www.atriasolutionsparis.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
