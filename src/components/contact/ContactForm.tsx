@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Loader2, Send } from "lucide-react";
@@ -31,6 +31,11 @@ export function ContactForm({
   defaultService?: string;
 }) {
   const pathname = usePathname();
+  // Anti-spam : on mesure le temps passé sur le formulaire avant l'envoi.
+  const mountedAt = useRef(0);
+  useEffect(() => {
+    mountedAt.current = Date.now();
+  }, []);
   const [status, setStatus] = useState<Status>("idle");
   const [touched, setTouched] = useState(false);
   const [errorMessage, setErrorMessage] = useState(
@@ -46,7 +51,10 @@ export function ContactForm({
       return;
     }
     setStatus("loading");
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data: Record<string, FormDataEntryValue> = Object.fromEntries(
+      new FormData(form).entries()
+    );
+    data.elapsedMs = String(Date.now() - mountedAt.current);
 
     try {
       const res = await fetch("/api/contact", {
@@ -117,6 +125,20 @@ export function ContactForm({
 
       <form onSubmit={handleSubmit} className="space-y-5" noValidate>
         <input type="hidden" name="source" value={pathname} />
+        {/* Piège à robots : champ invisible pour les humains, rempli par les robots. */}
+        <div
+          aria-hidden="true"
+          style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}
+        >
+          <label htmlFor="website">Ne pas remplir ce champ</label>
+          <input
+            id="website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
         <p className="text-xs text-muted">
           Les champs marqués d&apos;un <span className="text-accent">*</span> sont
           obligatoires pour une réponse rapide.

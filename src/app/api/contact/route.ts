@@ -23,6 +23,27 @@ export async function POST(request: Request) {
     const preferredDate = String(body?.preferredDate ?? "").trim();
     const source = String(body?.source ?? "").trim().slice(0, 200);
 
+    // Anti-spam 1 : le champ piège est rempli uniquement par les robots.
+    // On répond « ok » sans rien envoyer pour ne pas leur révéler le piège.
+    const honeypot = String(body?.website ?? "").trim();
+    if (honeypot) {
+      console.warn("[contact] spam bloqué (champ piège rempli)");
+      return NextResponse.json({ ok: true });
+    }
+
+    // Anti-spam 2 : un humain met plus de 3 secondes à remplir le formulaire.
+    // Un appel direct à l'API sans ce temps (ou trop rapide) est rejeté.
+    const elapsedMs = Number(body?.elapsedMs);
+    if (!Number.isFinite(elapsedMs) || elapsedMs < 3000) {
+      console.warn("[contact] spam bloqué (envoi trop rapide ou direct)", {
+        elapsedMs: body?.elapsedMs,
+      });
+      return NextResponse.json(
+        { ok: false, error: "Merci de réessayer dans quelques secondes." },
+        { status: 400 }
+      );
+    }
+
     if (!name || !email || !phone || !message || !service) {
       return NextResponse.json(
         { ok: false, error: "Champs requis manquants." },
